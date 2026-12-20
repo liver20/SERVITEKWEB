@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVITEK Servicios Informáticos — Tienda, Taller Técnico y Soluciones IT en Cieza, Murcia</title>
+  <meta name="description" content="SERVITEK Servicios Informáticos en Cieza (Murcia): venta y reparación de ordenadores, mantenimiento informático para empresas, ciberseguridad, Agente Digitalizador y desarrollo de software a medida." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://servitek.es/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta name="theme-color" id="metaThemeColor" content="#050914" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://servitek.es/" />
+  <meta property="og:site_name" content="SERVITEK Servicios Informáticos" />
+  <meta property="og:title" content="SERVITEK Servicios Informáticos — Tienda, Taller Técnico y Soluciones IT en Cieza" />
+  <meta property="og:description" content="Reparación de ordenadores, venta de equipos, mantenimiento para empresas, ciberseguridad y software a medida en C/ Pablo Iglesias, 69 (Cieza, Murcia)." />
+  <meta property="og:image" content="https://servitek.es/assets/og-servitek.png" />
+
+  <!-- Aplicación inmediata del tema día/noche (sin parpadeo al cargar) -->
+  <script>
+    (function () {
+      var h = new Date().getHours();
+      var period = (h >= 7 && h < 20) ? 'day' : 'night';
+      var theme = (period === 'day') ? 'light' : 'dark';
+      try {
+        var raw = localStorage.getItem('servitek_theme_pref');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.period === period && (parsed.theme === 'light' || parsed.theme === 'dark')) {
+            theme = parsed.theme;
+          }
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7FC' : '#050914');
+    })();
+  </script>
+
+  <!-- Datos estructurados Schema.org para Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ComputerStore",
+    "name": "SERVITEK Servicios Informáticos",
+    "url": "https://servitek.es/",
+    "logo": "https://servitek.es/assets/logo-servitek-light.png",
+    "image": "https://servitek.es/assets/og-servitek.png",
+    "telephone": "+34868961017",
+    "email": "serviciotecnico@servitek.es",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Pablo Iglesias, 69",
+      "addressLocality": "Cieza",
+      "addressRegion": "Murcia",
+      "postalCode": "30530",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "10:00",
+        "closes": "14:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "17:00",
+        "closes": "21:00"
+      }
+    ],
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Región de Murcia"
+    }
+  }
+  </script>
+
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #050914;
+      --bg-grad-1: rgba(24, 100, 210, 0.30);
+      --bg-grad-2: rgba(56, 189, 248, 0.18);
+      --surface: rgba(15, 23, 42, 0.74);
+      --surface-strong: rgba(20, 32, 60, 0.90);
+      --border: rgba(148, 197, 255, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-2: #1565C0;
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --logo-box-bg: rgba(15, 23, 42, 0.60);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F4F7FC;
+      --bg-grad-1: rgba(21, 101, 192, 0.12);
+      --bg-grad-2: rgba(14, 165, 233, 0.10);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-strong: #FFFFFF;
+      --border: rgba(11, 31, 58, 0.10);
+      --border-strong: rgba(21, 101, 192, 0.30);
+      --text: #0B1F3A;
+      --muted: #4A5B6E;
+      --accent: #0F6CBD;
+      --accent-2: #1558B0;
+      --badge-bg: rgba(15, 108, 189, 0.10);
+      --logo-box-bg: #F8FAFE;
+      --shadow: 0 18px 42px rgba(11, 31, 58, 0.08);
+    }
+
+    /* Cambio automático de variante de logotipo según el tema activo */
+    .logo-light { display: none; }
+    .logo-dark { display: block; }
+    :root[data-theme="light"] .logo-light { display: block; }
+    :root[data-theme="light"] .logo-dark { display: none; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(960px 540px at 12% -8%, var(--bg-grad-1), transparent 62%),
+        radial-gradient(840px 480px at 90% 8%, var(--bg-grad-2), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 20px 72px; }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); transition: color 0.18s ease; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .theme-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(21, 101, 192, 0.30);
+    }
+
+    .btn-secondary {
+      background: var(--surface-strong);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 32px;
+      padding: 46px 36px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.32fr 0.98fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.7vw, 2.95rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-logo-box {
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: var(--logo-box-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-box img {
+      max-height: 76px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .quick-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-meta strong { color: var(--text); }
+
+    /* Sections */
+    .section { margin-top: 44px; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Contact & Hours */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .contact-item span, .contact-item a {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .hours-table td {
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 22px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .navbar { padding: 10px 14px; }
+      .brand-logo { height: 34px; }
+      .theme-label { display: none; }
+      .theme-btn { width: 40px; padding: 0; }
+      .btn { width: 100%; }
+      .nav-actions .btn { width: auto; padding: 9px 13px; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="navbar">
+      <a href="https://servitek.es/" class="brand" aria-label="Inicio SERVITEK Servicios Informáticos">
+        <img src="assets/logo-servitek-light.png" alt="SERVITEK Servicios Informáticos" class="brand-logo logo-light" />
+        <img src="assets/logo-servitek-dark.png" alt="SERVITEK Servicios Informáticos" class="brand-logo logo-dark" />
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto y horario</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar modo claro u oscuro">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Tema</span>
+        </button>
+        <a href="tel:+34868961017" class="btn btn-primary">868 96 10 17</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="badge">Tienda · Taller Técnico · Soluciones IT en Cieza</div>
+          <h1>Servicios informáticos, taller técnico y <span>soluciones digitales</span> para particulares y empresas</h1>
+          <p>
+            En <strong>SERVITEK Servicios Informáticos</strong> ofrecemos mantenimiento para empresas, ciberseguridad, venta de equipos,
+            soluciones de impresión y TPV, reparación en taller propio y desarrollo de software a medida en Cieza y toda la Región de Murcia.
+          </p>
+          <div class="hero-cta">
+            <a href="tel:+34868961017" class="btn btn-primary">Llamar · 868 96 10 17</a>
+            <a href="mailto:serviciotecnico@servitek.es" class="btn btn-secondary">serviciotecnico@servitek.es</a>
+            <a href="https://wa.me/34615862622" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp · 615 86 26 22</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen SERVITEK Servicios Informáticos">
+          <div class="hero-logo-box">
+            <img src="assets/logo-servitek-light.png" alt="Logotipo de SERVITEK Servicios Informáticos" class="logo-light" />
+            <img src="assets/logo-servitek-dark.png" alt="Logotipo de SERVITEK Servicios Informáticos" class="logo-dark" />
+          </div>
+          <div class="stat-row">
+            <div class="stat">
+              <strong>4,8 ★</strong>
+              <span>Valoración en Google</span>
+            </div>
+            <div class="stat">
+              <strong>Cieza</strong>
+              <span>Tienda y taller propio</span>
+            </div>
+          </div>
+          <div class="quick-meta">
+            <div><strong>Dirección:</strong> C/ Pablo Iglesias, 69 · 30530 Cieza, Murcia</div>
+            <div><strong>Horario:</strong> L–V de 10:00–14:00 y 17:00–21:00</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="servicios">
+        <div class="section-head">
+          <h2>Servicios de SERVITEK</h2>
+          <p>Atención cercana en taller y soporte técnico especializado para particulares, autónomos y empresas.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">🏢</div>
+            <h3>Mantenimiento para Empresas</h3>
+            <p>Soporte técnico ágil para pymes y autónomos, redes cableadas y Wi-Fi, servidores NAS, copias de seguridad automatizadas y continuidad de negocio.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">🛡️</div>
+            <h3>Ciberseguridad y Digitalización</h3>
+            <p>Agente Digitalizador en la Región de Murcia. Protección gestionada para puestos de trabajo, correo seguro, prevención de amenazas y modernización TIC.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">💻</div>
+            <h3>Venta de Equipos y Hardware</h3>
+            <p>Montaje de PCs a medida para oficina, diseño o gaming, portátiles, monitores, impresoras, SAIs/UPS y periféricos seleccionados con asesoramiento real.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">🖨️</div>
+            <h3>Impresión, TPV y Ofimática</h3>
+            <p>Instalación y configuración de impresoras láser y térmicas de etiquetas, equipamiento TPV, puestos de oficina y migración de datos sin pérdida de información.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">🛠️</div>
+            <h3>Reparación y Taller Técnico</h3>
+            <p>Diagnóstico y reparación de ordenadores de sobremesa y portátiles, sustitución de componentes, ampliación SSD/RAM, limpieza térmica y puesta a punto de Windows y macOS.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">⚙️</div>
+            <h3>Software y Apps a Medida</h3>
+            <p>Desarrollo de aplicaciones web, móviles y herramientas de gestión y facturación adaptadas al flujo de trabajo diario de cada negocio.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contacto">
+        <div class="section-head">
+          <h2>Contacto, ubicación y horario</h2>
+          <p>Visítanos en nuestra tienda de Cieza o consúltanos sin compromiso por teléfono, correo electrónico o WhatsApp.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Datos de contacto</h3>
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span aria-hidden="true">📍</span>
+                <div>
+                  <strong>Tienda y taller</strong>
+                  <span>C/ Pablo Iglesias, 69 · 30530 Cieza, Murcia</span>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span aria-hidden="true">📞</span>
+                <div>
+                  <strong>Teléfono fijo</strong>
+                  <a href="tel:+34868961017">868 96 10 17</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span aria-hidden="true">✉️</span>
+                <div>
+                  <strong>Servicio técnico y consultas</strong>
+                  <a href="mailto:serviciotecnico@servitek.es">serviciotecnico@servitek.es</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span aria-hidden="true">💬</span>
+                <div>
+                  <strong>Móvil y WhatsApp</strong>
+                  <a href="https://wa.me/34615862622" target="_blank" rel="noopener noreferrer">615 86 26 22</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+            <div>
+              <h3>Horario de atención</h3>
+              <table class="hours-table" aria-label="Horario comercial">
+                <tbody>
+                  <tr>
+                    <td>Lunes a viernes (mañanas)</td>
+                    <td>10:00 – 14:00</td>
+                  </tr>
+                  <tr>
+                    <td>Lunes a viernes (tardes)</td>
+                    <td>17:00 – 21:00</td>
+                  </tr>
+                  <tr>
+                    <td>Sábados y domingos</td>
+                    <td>Cerrado</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <a href="https://www.google.com/maps/search/?api=1&query=SERVITEK+INFORMATICA+Calle+Pablo+Iglesias+69+30530+Cieza+Murcia" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Abrir ubicación en Google Maps
+              </a>
+              <a href="mailto:serviciotecnico@servitek.es?subject=Consulta%20desde%20servitek.es" class="btn btn-secondary">
+                Escribir a serviciotecnico@servitek.es
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 SERVITEK Servicios Informáticos · C/ Pablo Iglesias, 69, Cieza (Murcia)</div>
+      <div style="display:flex;gap:16px;">
+        <a href="tel:+34868961017">868 96 10 17</a>
+        <a href="mailto:serviciotecnico@servitek.es">serviciotecnico@servitek.es</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var iconEl = document.getElementById('themeIcon');
+      var labelEl = document.getElementById('themeLabel');
+      var metaEl = document.getElementById('metaThemeColor');
+
+      var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function getCurrentPeriod() {
+        var h = new Date().getHours();
+        return (h >= 7 && h < 20) ? 'day' : 'night';
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (metaEl) metaEl.setAttribute('content', theme === 'light' ? '#F4F7FC' : '#050914');
+        if (iconEl) iconEl.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+        if (labelEl) labelEl.textContent = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+        if (btn) {
+          btn.setAttribute('title', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+          btn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        }
+      }
+
+      applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try {
+            localStorage.setItem('servitek_theme_pref', JSON.stringify({
+              theme: next,
+              period: getCurrentPeriod()
+            }));
+          } catch (e) {}
+        });
+      }
+
+      // Actualización automática si cambia de día a noche (o viceversa) con la pestaña abierta sin anulación manual
+      setInterval(function () {
+        var period = getCurrentPeriod();
+        try {
+          var raw = localStorage.getItem('servitek_theme_pref');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.period === period) return;
+          }
+        } catch (e) {}
+        applyTheme(period === 'day' ? 'light' : 'dark');
+      }, 300000);
+    })();
+  </script>
+</body>
+</html>
